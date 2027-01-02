@@ -3,7 +3,7 @@
 const CITY={
  dutch:{n:'荷蘭城區',b:['市集廣場','公司倉庫'],pave:1,g:[0x86807a,0x79746e,0x948c82]}, han:{n:'城內街市',b:['廟口廣場','官倉'],pave:1,g:[0x827f78,0x757169,0x918b80]},
  native:{n:'部落深處',b:['穀倉廣場','獵寮'],g:[0x7d7144,0x68693c,0x8f7d54]}, colonial:{n:'日軍市街',b:['驛前廣場','軍需倉庫'],pave:1,g:[0x857d74,0x78716a,0x938a7e]}, camp:{n:'敵軍大營',b:['彈藥堆','輜重營'],g:[0x8b7850,0x776c44,0x9d8a62]} };
-const cityOf=g=>({vocpike:'dutch',papora:'native',seediq:'native',jp:'colonial',fr:'camp',ronin:'camp'})[typeof g==='string'?g:'']||'han';
+const cityOf=g=>({vocpike:'dutch',papora:'native',seediq:'native',jp:'colonial',fr:'camp',ronin:'camp',roc:'camp',pla:'camp',m27:'camp'})[typeof g==='string'?g:'']||'han';
 const CB=[{x:-27,z:8},{x:28,z:-20}];
 ENV.city={sky:0x2f6fb4,mid:0x86b4dc,fog:0xb9cad6,sun:0xfff0d6,amb:0xb4cce4,cover:.5,sides:{w:'hill',e:'hill',n:'hill',s:'hill'},rock:0x77716a,sea:0x175a6c,far:0x46624c,g:[0x86807a,0x79746e,0x948c82]};
 Object.assign(World.prototype,{
