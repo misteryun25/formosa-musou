@@ -1,0 +1,27 @@
+{
+ "name": "福爾摩沙戰記",
+ "short_name": "福爾摩沙戰記",
+ "lang": "zh-Hant",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#0c1518",
+ "theme_color": "#0c1518",
+ "icons": [
+  {
+   "src": "img/icon192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

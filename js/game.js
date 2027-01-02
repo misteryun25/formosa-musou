@@ -143,7 +143,7 @@ class Game{
   mount(on){ const h=this.hero; if(on===!!h.ride) return; h.ride=on; h.horse.g.visible=true; h.mv=null; if(on) SND.play('horse'); }
   // ---- 主角 ----
   tickHero(dt){ const h=this.hero; if(h.dead) return; h.inv=Math.max(0,h.inv-dt); h.fl-=dt; h.gt+=dt; h.cT-=dt; if(h.cT<0&&!h.mv) h.cmb=0; let ix=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+touch.mx,iy=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+touch.my; let l=Math.hypot(ix,iy); if(l>1){ ix/=l; iy/=l; l=1; } const cy=cyaw.v,dx=-Math.sin(cy)*iy+Math.cos(cy)*ix,dz=-Math.cos(cy)*iy-Math.sin(cy)*ix; let sp=0;
-    if(keys.KeyQ) cyaw.v+=2.2*dt; if(keys.KeyE) cyaw.v-=2.2*dt; if(l>.3&&!this.look) cyaw.v-=ix*dt*(mobile?1.1:.7);
+    if(keys.KeyQ) cyaw.v+=2.2*dt; if(keys.KeyE) cyaw.v-=2.2*dt; if(l>.3&&!(this.look>0)) cyaw.v-=ix*dt*(mobile?1.1:.7);
     if(h.down>0){ h.down-=dt; h.x+=h.vx*dt; h.z+=h.vz*dt; h.vx*=.92; h.vz*=.92; if(h.down<=0) h.down=0; } else if(this.ult){ this.tickUlt(dt,dx,dz,l); }
     else { h.vx=h.vz=0; const g=(keys.KeyF||inp.guard)&&!h.ride&&!h.mv&&h.st!==3; if(g&&!h.guard) h.gt=0; h.guard=g; if(h.st===3){ h.t-=dt; if(h.t<=0) h.st=0; }
       if(inp.ult&&this.mus>=100&&!(this.ultCd>0)){ inp.ult=0; this.startUlt(); } inp.ult=0; if(inp.horse){ inp.horse=0; if(h.ride) this.mount(false); else if(!h.mv){ h.horse.g.position.set(h.x,h.y,h.z); this.mount(true); fx.burst(h.x,h.y+.3,h.z,12,0xe8d8b0,6,4); } }
